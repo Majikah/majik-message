@@ -913,7 +913,7 @@ export class MajikMessage extends MajikKeyClient<
     if (!recipientsKeys.length) {
       const first = this.listOwnAccounts()[0];
       if (!first) throw new Error("No own account available for encryption");
-      const senderPublicKey = await first.getPublicKeyBase64();
+      const senderPublicKey = await first.getAddress();
       recipientsKeys = [senderPublicKey];
     }
 
